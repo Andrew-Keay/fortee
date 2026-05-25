@@ -83,7 +83,7 @@
         "Standard_D16as_v4"
        ],
       "metadata": {
-        "description": "Virtual Machine size selection - must be F4 or other instance that supports 4 NICs"
+        "description": "Virtual Machine size for the FortiManager"
       }
     },
     "vnetName": {
@@ -126,13 +126,6 @@
       "defaultValue": "1024",
       "metadata": {
         "description": "Size of the logfile data disk"
-      }
-    },
-    "dataDiskCount": {
-      "type": "int",
-      "defaultValue": 1,
-      "metadata": {
-        "description": "Number of data disk"
       }
     },
     "fortiManagerLicenseBYOL": {
@@ -251,18 +244,14 @@
               "storageAccountType": "[if(not(equals(parameters('diskType'), 'Default')), parameters('diskType') , json('null'))]"
             }
           },
-          "copy": [
+          "dataDisks": [
             {
-              "name": "dataDisks",
-              "count": "[parameters('dataDiskCount')]",
-              "input": {
-                "name": "[concat(variables('fmgVmName'),'-DataDisk-',copyIndex('dataDisks'))]",
-                "diskSizeGB": "[parameters('dataDiskSize')]",
-                "lun": "[copyIndex('dataDisks')]",
-                "createOption": "Empty",
-                "managedDisk": {
-                  "storageAccountType": "[if(not(equals(parameters('diskType'), 'Default')), parameters('diskType') , json('null'))]"
-                }
+              "name": "[concat(variables('fmgVmName'),'-datadisk01')]",
+              "diskSizeGB": "[parameters('dataDiskSize')]",
+              "lun": 0,
+              "createOption": "Empty",
+              "managedDisk": {
+                "storageAccountType": "[if(not(equals(parameters('diskType'), 'Default')), parameters('diskType') , json('null'))]"
               }
             }
           ]

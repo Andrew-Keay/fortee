@@ -65,8 +65,8 @@
         "toolTip": "Full name for the FortiManager VM (the NIC is named <name>-nic01)",
         "constraints": {
           "required": true,
-          "regex": "^[A-Za-z0-9]{1,15}$",
-          "validationMessage": "Only alphanumeric characters are allowed, and the value must be 1 to 15 characters."
+          "regex": "^[A-Za-z0-9]([A-Za-z0-9-]{0,13}[A-Za-z0-9])?$",
+          "validationMessage": "Letters, numbers and hyphens are allowed (must start and end with a letter or number), 1 to 15 characters."
         },
         "visible": true
       },
@@ -138,7 +138,7 @@
                 "name": "instancetypeselection",
                 "type": "Microsoft.Compute.SizeSelector",
                 "label": "Size",
-                "toolTip": "Select the instance size of your FortiManager VM solution. Minimum 4 NICs are required.",
+                "toolTip": "Select the instance size of your FortiManager VM.",
                 "recommendedSizes": [
                   "Standard_D2s_v3",
                   "Standard_D2_v2",
@@ -201,7 +201,7 @@
                 "osPlatform": "Linux",
                   "imageReference": {
                     "publisher": "fortinet",
-                    "offer": "fortinet-fortinalyzer",
+                    "offer": "fortinet-fortimanager",
                     "sku": "fortinet-fortimanager"
                 },
                 "count": 1,
@@ -215,24 +215,12 @@
             "label": "Data Disk",
             "elements": [
               {
-                "name": "vmDataDiskCount",
-                "type": "Microsoft.Common.TextBox",
-                "label": "Number of managed disks per data node",
-                "defaultValue": "1",
-                "toolTip": "Number of disks to attach to the FortiManager.",
-                "constraints": {
-                  "required": true,
-                  "regex": "^([0-9]|1[0-5])$",
-                  "validationMessage": "Value must be numeric and greater than or equal to 0"
-                }
-              },
-              {
                 "name": "vmDataDiskSize",
                 "type": "Microsoft.Common.DropDown",
-                "label": "Size of each managed disk",
-                "visible": "[greater(steps('instance').datadisk.vmDataDiskCount, 0)]",
+                "label": "Size of the data disk",
+                "visible": true,
                 "defaultValue": "1TiB",
-                "toolTip": "The size of each data disk to attach to the FortiManager",
+                "toolTip": "The size of the data disk to attach to the FortiManager",
                 "constraints": {
                   "allowedValues": [
                     {
@@ -285,8 +273,8 @@
               {
                 "name": "diskType",
                 "type": "Microsoft.Common.DropDown",
-                "label": "Type of managed disks",
-                "visible": "[greater(steps('instance').datadisk.vmDataDiskCount, 0)]",
+                "label": "Type of the data disk",
+                "visible": true,
                 "defaultValue": "Default disks for instance type",
                 "toolTip": "The storage type of managed disks. The default will be Premium disks for VMs that support Premium disks and Standard disks for those that do not.",
                 "constraints": {
@@ -414,7 +402,7 @@
         "name": "advanced",
         "label": "Advanced",
         "subLabel": {
-          "preValidation": "Configure central management",
+          "preValidation": "Custom data and licensing",
           "postValidation": "Done"
         },
         "elements": [
@@ -462,7 +450,7 @@
             ]
           },
           {
-            "name": "fazlicense",
+            "name": "fmgLicense",
             "type": "Microsoft.Common.Section",
             "label": "FortiManager License",
             "elements": [
@@ -504,7 +492,6 @@
       "adminPassword": "[basics('adminPassword')]",
       "location": "[location()]",
       "instanceType": "[steps('instance').instancetype.instancetypeselection]",
-      "dataDiskCount": "[steps('instance').datadisk.vmDataDiskCount]",
       "dataDiskSize": "[steps('instance').datadisk.vmDataDiskSize]",
       "diskType": "[steps('instance').datadisk.diskType]",
       "vnetName": "[steps('networking').vnetsection.vnetSelector.name]",
@@ -512,7 +499,7 @@
       "subnet1Name": "[steps('networking').vnetsection.subnetSelector]",
       "subnet1IPAddress": "[steps('networking').vnetsection.subnet1IPAddress]",
       "additionalCustomData": "[steps('advanced').customdata.config]",
-      "fortiManagerLicenseBYOL": "[steps('advanced').fazlicense.licensecontent]"
+      "fortiManagerLicenseBYOL": "[steps('advanced').fmgLicense.licensecontent]"
     }
   }
 }

@@ -41,7 +41,7 @@ Both buttons use the same [`azuredeploy.json`](azuredeploy.json); they differ on
 | `vnetName` / `vnetResourceGroup` | Existing VNET and its resource group. |
 | `subnet1Name` | Existing subnet for the FortiManager. |
 | `subnet1IPAddress` | Static private IP to assign to the NIC. |
-| `dataDiskCount` / `dataDiskSize` / `diskType` | Log/data disk configuration. |
+| `dataDiskSize` / `diskType` | Size and type of the single log/data disk. |
 | `additionalCustomData` | Extra FortiManager CLI config appended to the provisioning config. |
 | `fortiManagerLicenseBYOL` | BYOL license content (leave empty for PAYG). |
 
