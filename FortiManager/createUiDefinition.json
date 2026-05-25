@@ -58,11 +58,11 @@
         "visible": true
       },
       {
-        "name": "namePrefix",
+        "name": "fmgName",
         "type": "Microsoft.Common.TextBox",
-        "label": "FortiManager Name Prefix",
+        "label": "FortiManager Name",
         "defaultValue": "",
-        "toolTip": "Naming prefix for all deployed resources",
+        "toolTip": "Full name for the FortiManager VM (the NIC is named <name>-nic01)",
         "constraints": {
           "required": true,
           "regex": "^[A-Za-z0-9]{1,15}$",
@@ -496,7 +496,7 @@
       }
     ],
     "outputs": {
-      "namePrefix": "[basics('namePrefix')]",
+      "fmgName": "[basics('fmgName')]",
       "imageSKU": "fortinet-fortimanager",
       "imageVersion": "[basics('fortiManagerImageVersion')]",
       "adminUsername": "[basics('adminUsername')]",

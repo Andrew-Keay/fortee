@@ -14,10 +14,10 @@
         "description": "Password for the Virtual Machine"
       }
     },
-    "namePrefix": {
+    "fmgName": {
       "type": "string",
       "metadata": {
-        "description": "Name for FortiManager virtual appliances (A & B will be appended to the end of each respectively)"
+        "description": "Full name for the FortiManager virtual appliance (used directly as the VM name)"
       }
     },
     "imageSku": {
@@ -161,15 +161,15 @@
   "variables": {
     "subnet1Id": "[resourceId(parameters('vnetResourceGroup'),'Microsoft.Network/virtualNetworks/subnets', parameters('vnetName'), parameters('subnet1Name'))]",
 
-    "fmgVmName": "[concat(parameters('namePrefix'),'-FMG-A')]",
+    "fmgVmName": "[parameters('fmgName')]",
     "customDataHeader": "Content-Type: multipart/mixed; boundary=\"12345\"\nMIME-Version: 1.0\n\n--12345\nContent-Type: text/plain; charset=\"us-ascii\"\nMIME-Version: 1.0\nContent-Transfer-Encoding: 7bit\nContent-Disposition: attachment; filename=\"config\"\n\n",
     "customDataBody": "[concat('config system global\n set hostname ', variables('fmgVmName'), '\n set adom-status enable\n set clone-name-option keep\n set create-revision enable\n set device-view-mode tree\n set disable-module fortiview-noc\n set import-ignore-addr-cmt enable\n set partial-install enable\n set partial-install-force enable\n set partial-install-rev enable\n set perform-improve-by-ha enable\n set policy-hit-count enable\n set policy-object-icon enable\n set search-all-adoms enable\n end\n config system admin setting\n set sdwan-monitor-history enable\n set show-add-multiple enable\n set show-checkbox-in-table enable\n set show-device-import-export enable\n set show-hostname enable\n set show_automatic_script enable\n set show_schedule_script enable\n set show_tcl_script enable\n end\n', parameters('additionalCustomData'))]",
-    "customDataLicenseHeader": "--12345\nContent-Type: text/plain; charset=\"us-ascii\"\nMIME-Version: 1.0\nContent-Transfer-Encoding: 7bit\nContent-Disposition: attachment; filename=\"fgtlicense\"\n\n",
+    "customDataLicenseHeader": "--12345\nContent-Type: text/plain; charset=\"us-ascii\"\nMIME-Version: 1.0\nContent-Transfer-Encoding: 7bit\nContent-Disposition: attachment; filename=\"license\"\n\n",
     "customDataFooter": "\n--12345--\n",
     "customDataCombined": "[concat(variables('customDataHeader'),variables('customDataBody'),variables('customDataLicenseHeader'), parameters('fortiManagerLicenseBYOL'), variables('customDataFooter'))]",
     "fmgCustomData": "[base64(if(equals(parameters('fortiManagerLicenseBYOL'),''),variables('customDataBody'),variables('customDataCombined')))]",
 
-    "fmgNic1Name": "[concat(variables('fmgVmName'),'-Nic1')]",
+    "fmgNic1Name": "[concat(variables('fmgVmName'),'-nic01')]",
     "fmgNic1Id": "[resourceId('Microsoft.Network/networkInterfaces',variables('fmgNic1Name'))]"
   },
   "resources": [

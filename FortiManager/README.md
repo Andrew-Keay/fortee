@@ -35,7 +35,7 @@ Both buttons use the same [`azuredeploy.json`](azuredeploy.json); they differ on
 | Parameter | Description |
 |-----------|-------------|
 | `adminUsername` / `adminPassword` | FortiManager admin credentials. |
-| `namePrefix` | Prefix for deployed resource names (VM becomes `<prefix>-FMG-A`). |
+| `fmgName` | Full name for the FortiManager VM (NIC becomes `<fmgName>-nic01`). |
 | `imageVersion` | FortiManager version (`6.4.6`–`7.0.3` or `latest`). |
 | `instanceType` | VM size. |
 | `vnetName` / `vnetResourceGroup` | Existing VNET and its resource group. |

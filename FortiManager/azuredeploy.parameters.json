@@ -8,7 +8,7 @@
         "adminPassword": {
             "value": "## TO BE DEFINED ##"
         },
-        "namePrefix": {
+        "fmgName": {
             "value": "## TO BE DEFINED ##"
         },
         "imageSku": {
