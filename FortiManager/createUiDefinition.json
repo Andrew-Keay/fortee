@@ -75,7 +75,6 @@
         "type": "Microsoft.Common.DropDown",
         "label": "FortiManager Image Version",
         "defaultValue": "latest",
-        "toolTip": "Only 6.x has the A/P HA feature currently",
         "constraints": {
           "required": false,
           "allowedValues": [

@@ -8,7 +8,7 @@
         "adminPassword": {
             "value": "## TO BE DEFINED ##"
         },
-        "namePrefix": {
+        "fazName": {
             "value": "## TO BE DEFINED ##"
         },
         "imageSku": {
@@ -20,35 +20,17 @@
         "instanceType": {
             "value": "Standard_D2s_v3"
         },
-        "publicIPNewOrExisting": {
-            "value": "new"
-        },
-        "publicIPName": {
-            "value": "FAZPublicIP"
-        },
-        "publicIPResourceGroup": {
-            "value": ""
-        },
-        "publicIPAddressType": {
-            "value": "Static"
-        },
-        "vnetNewOrExisting": {
-            "value": "new"
-        },
         "vnetName": {
-            "value": ""
+            "value": "## TO BE DEFINED ##"
         },
         "vnetResourceGroup": {
-            "value": ""
-        },
-        "vnetAddressPrefix": {
-            "value": "172.16.136.0/22"
+            "value": "## TO BE DEFINED ##"
         },
         "subnet1Name": {
             "value": "FortiAnalyzerSubnet"
         },
-        "subnet1Prefix": {
-            "value": "172.16.137.0/24"
+        "subnet1IPAddress": {
+            "value": "## TO BE DEFINED ##"
         },
         "dataDiskSize": {
             "value": "1024"

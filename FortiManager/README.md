@@ -4,16 +4,13 @@ Deploys a single FortiManager VM onto an **existing** virtual network and subnet
 
 ## Deploy
 
-Both buttons use the same [`azuredeploy.json`](azuredeploy.json); they differ only in the custom UI used to select the network.
+The portal UI ([`createUiDefinition.json`](createUiDefinition.json)) uses a standard `VirtualNetworkCombo` to select the network. Toggle to "Use existing" to pick an existing VNET/subnet. A "Create new" option is shown but is **not** supported by this template.
 
-| Network picker | Behaviour | Deploy |
-|----------------|-----------|--------|
-| **Resource selector** _(recommended)_ | VNET is chosen from a dropdown of existing VNETs; the subnet dropdown is populated from the selected VNET. No "create new" option. | [![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2FAndrew-Keay%2Ffortee%2Fmain%2FFortiManager%2Fazuredeploy.json/createUIDefinitionUri/https%3A%2F%2Fraw.githubusercontent.com%2FAndrew-Keay%2Ffortee%2Fmain%2FFortiManager%2FcreateUiDefinition.resourceselector.json) |
-| **VNET combo** | Standard `VirtualNetworkCombo`. Toggle to "Use existing" to pick an existing VNET/subnet. A "Create new" option is shown but is **not** supported by this template. | [![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2FAndrew-Keay%2Ffortee%2Fmain%2FFortiManager%2Fazuredeploy.json/createUIDefinitionUri/https%3A%2F%2Fraw.githubusercontent.com%2FAndrew-Keay%2Ffortee%2Fmain%2FFortiManager%2FcreateUiDefinition.json) |
+[![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2FAndrew-Keay%2Ffortee%2Fmain%2FFortiManager%2Fazuredeploy.json/createUIDefinitionUri/https%3A%2F%2Fraw.githubusercontent.com%2FAndrew-Keay%2Ffortee%2Fmain%2FFortiManager%2FcreateUiDefinition.json)
 
 [![Visualize](https://raw.githubusercontent.com/Azure/azure-quickstart-templates/master/1-CONTRIBUTION-GUIDE/images/visualizebutton.svg?sanitize=true)](http://armviz.io/#/?load=https%3A%2F%2Fraw.githubusercontent.com%2FAndrew-Keay%2Ffortee%2Fmain%2FFortiManager%2Fazuredeploy.json)
 
-> **Note:** the buttons load the template directly from `raw.githubusercontent.com`, so the files must be pushed to the `main` branch of `Andrew-Keay/fortee` and be publicly readable. If you fork, rename, or move the repo, update the URLs in this README.
+> **Note:** the button loads the template directly from `raw.githubusercontent.com`, so the files must be pushed to the `main` branch of `Andrew-Keay/fortee` and be publicly readable. If you fork, rename, or move the repo, update the URLs in this README.
 
 ## Prerequisites
 
@@ -36,7 +33,7 @@ Both buttons use the same [`azuredeploy.json`](azuredeploy.json); they differ on
 |-----------|-------------|
 | `adminUsername` / `adminPassword` | FortiManager admin credentials. |
 | `fmgName` | Full name for the FortiManager VM (NIC becomes `<fmgName>-nic01`). |
-| `imageVersion` | FortiManager version (`6.4.6`–`7.0.3` or `latest`). |
+| `imageVersion` | FortiManager version (`8.0.0`–`7.2.10`, or `latest`). |
 | `instanceType` | VM size. |
 | `vnetName` / `vnetResourceGroup` | Existing VNET and its resource group. |
 | `subnet1Name` | Existing subnet for the FortiManager. |
@@ -53,7 +50,6 @@ With no public IP, the FortiManager is only reachable over the private network �
 
 | File | Purpose |
 |------|---------|
-| [`azuredeploy.json`](azuredeploy.json) | ARM template (shared by both UIs). |
+| [`azuredeploy.json`](azuredeploy.json) | ARM template. |
 | [`azuredeploy.parameters.json`](azuredeploy.parameters.json) | Example parameter file for CLI/PowerShell deployment. |
-| [`createUiDefinition.resourceselector.json`](createUiDefinition.resourceselector.json) | Portal UI — existing networks only (resource selector + ARM-API subnet dropdown). |
 | [`createUiDefinition.json`](createUiDefinition.json) | Portal UI — `VirtualNetworkCombo` variant. |
