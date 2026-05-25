@@ -60,7 +60,7 @@
       {
         "name": "namePrefix",
         "type": "Microsoft.Common.TextBox",
-        "label": "FortiAnalyser Name Prefix",
+        "label": "FortiManager Name Prefix",
         "defaultValue": "",
         "toolTip": "Naming prefix for all deployed resources",
         "constraints": {
@@ -326,21 +326,21 @@
         "name": "networking",
         "label": "Networking",
         "subLabel": {
-          "preValidation": "Configure internal networking",
+          "preValidation": "Select network and IP address",
           "postValidation": "Done"
         },
         "elements": [
           {
             "name": "virtualnetworksection",
             "type": "Microsoft.Common.Section",
-            "label": "Configure Internal Networking",
+            "label": "Network Configuration",
             "elements": [
               {
                 "name": "virtualnetworktext",
                 "type": "Microsoft.Common.TextBlock",
                 "visible": true,
                 "options": {
-                  "text": "Create a new or select an existing virtual network with the required subnets."
+                  "text": "Select the existing virtual network and subnet the FortiManager will be deployed into, and specify the static private IP address to assign."
                 }
               },
               {
@@ -348,15 +348,14 @@
                 "type": "Microsoft.Network.VirtualNetworkCombo",
                 "label": {
                   "virtualNetwork": "Virtual network",
-                  "subnets": "Subnets"
+                  "subnets": "Subnet"
                 },
                 "toolTip": {
-                  "virtualNetwork": "Virtual Network for deployment of the FortiManager VM solution",
-                  "subnets": "Standard deployment is to have an "
+                  "virtualNetwork": "Existing virtual network for deployment of the FortiManager VM",
+                  "subnets": "Existing subnet for the FortiManager"
                 },
                 "defaultValue": {
-                  "name": "Fortinet-VNET",
-                  "addressPrefixSize": "/24"
+                  "name": "Fortinet-VNET"
                 },
                 "constraints": {
                   "minAddressPrefixSize": "/29"
@@ -368,8 +367,7 @@
                   "subnet1": {
                     "label": "FortiManager Subnet",
                     "defaultValue": {
-                      "name": "ProtectedSubnet",
-                      "addressPrefixSize": "/26"
+                      "name": "ProtectedSubnet"
                     },
                     "constraints": {
                       "minAddressPrefixSize": "/29",
@@ -381,70 +379,33 @@
                 "visible": true
               },
               {
+                "name": "subnet1IPAddress",
+                "type": "Microsoft.Common.TextBox",
+                "label": "FortiManager private IP address",
+                "defaultValue": "",
+                "toolTip": "The static private IPv4 address to assign to the FortiManager. Must be a free address within the selected subnet's range.",
+                "constraints": {
+                  "required": true,
+                  "validations": [
+                    {
+                      "regex": "^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$",
+                      "message": "Enter a valid IPv4 address."
+                    }
+                  ]
+                },
+                "visible": true
+              },
+              {
                 "name": "virtualnetworkinfo",
                 "type": "Microsoft.Common.InfoBox",
                 "visible": true,
                 "options": {
                   "icon": "Info",
-                  "text": "More information about the deployment can be found here.",
+                  "text": "The FortiManager is deployed onto an existing virtual network and subnet with a static private IP and no public IP. Connectivity to the unit requires a VPN connection or ExpressRoute.",
                   "uri": "https://github.com/fortinet/azure-templates/tree/main/FortiManager/single-1nic"
                 }
               }
             ]
-          }
-        ]
-      },
-      {
-        "name": "publicip",
-        "label": "Public IP",
-        "subLabel": {
-          "preValidation": "Configure public networking",
-          "postValidation": "Done"
-        },
-        "elements": [
-          {
-            "name": "publiciptext",
-            "type": "Microsoft.Common.TextBlock",
-            "visible": true,
-            "options": {
-              "text": "The public IP will be used for connect to the FortiManager. The public IP is optional. Selecting none will result in a FortiManager that is not accessible from the public internet. Other means like VPN connection or Experess Route are needed to connect to the unit in that case."
-            }
-          },
-          {
-            "name": "publicip",
-            "type": "Microsoft.Network.PublicIpAddressCombo",
-            "label": {
-              "publicIpAddress": "Public IP address",
-              "domainNameLabel": "Domain name label"
-            },
-            "toolTip": {
-              "publicIpAddress": "Public IP attached to FortiManager VM",
-              "domainNameLabel": "DNS name linked to this public IP"
-            },
-            "defaultValue": {
-              "publicIpAddressName": "FAZPublicIP",
-              "domainNameLabel": "mydomain"
-            },
-            "constraints": {
-              "required": {
-                "domainNameLabel": false
-              }
-            },
-            "options": {
-              "hideNone": false,
-              "hideDomainNameLabel": true
-            },
-            "visible": true
-          },
-          {
-            "name": "standardsku",
-            "type": "Microsoft.Common.InfoBox",
-            "visible": true,
-            "options": {
-              "icon": "Info",
-              "text": "This deployment can use standard or basic SKU public IP's. Microsoft Azure offers a migration path from a basic to standard SKU public IP.",
-              "uri": "https://docs.microsoft.com/en-us/azure/virtual-network/virtual-network-public-ip-address-upgrade?tabs=option-upgrade-cli%2Coption-migrate-powershell"
-            }
           }
         ]
       },
@@ -545,17 +506,10 @@
       "dataDiskCount": "[steps('instance').datadisk.vmDataDiskCount]",
       "dataDiskSize": "[steps('instance').datadisk.vmDataDiskSize]",
       "diskType": "[steps('instance').datadisk.diskType]",
-      "publicIPNewOrExisting": "[steps('publicip').publicip.newOrExistingOrNone]",
-      "publicIPName": "[steps('publicip').publicip.name]",
-      "publicIPResourceGroup": "[steps('publicip').publicip.resourceGroup]",
-      "publicIPAddressType": "[steps('publicip').publicip.publicIPAllocationMethod]",
-      "vnetNewOrExisting": "[steps('networking').virtualnetworksection.virtualnetwork.newOrExisting]",
       "vnetName": "[steps('networking').virtualnetworksection.virtualnetwork.name]",
       "vnetResourceGroup": "[steps('networking').virtualnetworksection.virtualnetwork.resourceGroup]",
-      "vnetAddressPrefix": "[steps('networking').virtualnetworksection.virtualnetwork.addressPrefix]",
       "subnet1Name": "[steps('networking').virtualnetworksection.virtualnetwork.subnets.subnet1.name]",
-      "subnet1Prefix": "[steps('networking').virtualnetworksection.virtualnetwork.subnets.subnet1.addressPrefix]",
-      "subnet1StartAddress": "[steps('networking').virtualnetworksection.virtualnetwork.subnets.subnet1.startAddress]",
+      "subnet1IPAddress": "[steps('networking').virtualnetworksection.subnet1IPAddress]",
       "additionalCustomData": "[steps('advanced').customdata.config]",
       "fortiManagerLicenseBYOL": "[steps('advanced').fazlicense.licensecontent]"
     }
